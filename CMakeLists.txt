@@ -37,3 +37,37 @@ target_link_libraries(${PROJECT_NAME}
     MAVSDK::mavsdk
     PkgConfig::BLUEZ
 )
+
+# set_target_properties(${PROJECT_NAME} PROPERTIES
+#     INSTALL_RPATH "$ORIGIN/../lib"
+#     BUILD_WITH_INSTALL_RPATH TRUE
+# )
+
+include(GNUInstallDirs)
+
+# Optionally detect XDG paths if not overridden
+if(NOT DEFINED XDG_CONFIG_HOME)
+    set(XDG_CONFIG_HOME "$ENV{XDG_CONFIG_HOME}")
+    if(NOT XDG_CONFIG_HOME)
+        set(XDG_CONFIG_HOME "$ENV{HOME}/.config")
+    endif()
+endif()
+
+if(NOT DEFINED XDG_DATA_HOME)
+    set(XDG_DATA_HOME "$ENV{XDG_DATA_HOME}")
+    if(NOT XDG_DATA_HOME)
+        set(XDG_DATA_HOME "$ENV{HOME}/.local/share")
+    endif()
+endif()
+
+
+# Binary install path: use user-local bin by default
+set(INSTALL_BIN_DIR "${CMAKE_INSTALL_BINDIR}")
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+    set(CMAKE_INSTALL_PREFIX "$ENV{HOME}/.local" CACHE PATH "Install prefix" FORCE)
+endif()
+
+# Install the executable
+install(TARGETS ${PROJECT_NAME}
+    # RUNTIME DESTINATION "${INSTALL_BIN_DIR}"
+)
